@@ -6,11 +6,10 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { Button } from "@/components/ui/Button";
+import { BookingButton } from "@/components/shared/BookingButton";
 import { pathFor } from "@/lib/i18n/routes";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dictionary } from "@/lib/dictionaries/types";
-import { getStrategyCallHref, isExternalBookingUrl } from "@/lib/booking";
 import { cn } from "@/lib/utils";
 
 export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -38,10 +37,6 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     { label: dict.nav.about, href: pathFor("about", locale) },
     { label: dict.nav.contact, href: pathFor("contact", locale) },
   ];
-
-  const ctaHref = getStrategyCallHref(locale);
-  const ctaTarget = isExternalBookingUrl() ? "_blank" : undefined;
-  const ctaRel = isExternalBookingUrl() ? "noopener noreferrer" : undefined;
 
   return (
     <header
@@ -78,9 +73,9 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
         <div className="hidden items-center gap-6 lg:flex">
           <LanguageSwitcher locale={locale} label={dict.nav.languageLabel} />
-          <Button href={ctaHref} size="md" target={ctaTarget} rel={ctaRel}>
+          <BookingButton locale={locale} location="navbar" size="md">
             {dict.cta.strategyCall}
-          </Button>
+          </BookingButton>
         </div>
 
         <div className="flex items-center gap-3 lg:hidden">
@@ -119,16 +114,15 @@ export function Navbar({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               );
             })}
           </div>
-          <Button
-            href={ctaHref}
+          <BookingButton
+            locale={locale}
+            location="mobile_nav"
             size="md"
             className="mt-5 w-full"
             onClick={() => setMobileOpen(false)}
-            target={ctaTarget}
-            rel={ctaRel}
           >
             {dict.cta.strategyCall}
-          </Button>
+          </BookingButton>
         </div>
       )}
     </header>

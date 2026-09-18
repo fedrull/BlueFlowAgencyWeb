@@ -89,6 +89,7 @@ export interface Dictionary {
       description: string;
       ctaSecondary: string;
     };
+    riskReducers: [string, string, string];
     dashboard: {
       heading: string;
       period: string;
@@ -115,6 +116,7 @@ export interface Dictionary {
       description: string;
       learnMore: string;
       exploreCta: string;
+      conversionPrompt: string;
       items: [ServiceSummary, ServiceSummary, ServiceSummary, ServiceSummary];
     };
     whyBlueFlow: {
@@ -135,6 +137,45 @@ export interface Dictionary {
     finalCta: {
       title: string;
       description: string;
+    };
+    leadMagnet: {
+      emailPlaceholder: string;
+      submit: string;
+      submitting: string;
+      microcopy: string;
+      privacyNote: string;
+      errors: {
+        invalidEmail: string;
+        generic: string;
+        rateLimited: string;
+      };
+      popup: {
+        badge: string;
+        title: string;
+        description: string;
+        bullet1: string;
+        bullet2: string;
+        emailLabel: string;
+        closeAria: string;
+        mockupEyebrow: string;
+        mockupTitle: string;
+        mockupSubtitle: string;
+      };
+      inline: {
+        eyebrow: string;
+        title: string;
+        subtitle: string;
+        description: string;
+      };
+      thankYou: {
+        title: string;
+        body: string;
+        inboxTitle: string;
+        inboxBody: string;
+        eyebrow: string;
+        bookingTitle: string;
+        bookingBody: string;
+      };
     };
   };
   services: {
@@ -200,6 +241,7 @@ export interface Dictionary {
       budget: string;
       budgetPlaceholder: string;
       budgetOptions: [string, string, string, string, string];
+      moreDetails: string;
       helpLabel: string;
       serviceOptions: [string, string, string, string, string];
       message: string;

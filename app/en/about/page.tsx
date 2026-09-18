@@ -6,7 +6,6 @@ import { ValuesGrid } from "@/components/about/ValuesGrid";
 import { CTASection } from "@/components/shared/CTASection";
 import { getDictionary } from "@/lib/dictionaries";
 import { buildMetadata } from "@/lib/seo";
-import { getStrategyCallHref } from "@/lib/booking";
 
 const locale = "en" as const;
 const dict = getDictionary(locale);
@@ -66,7 +65,8 @@ export default function AboutPageEn() {
         title={about.bottomCta.title}
         description={about.bottomCta.description}
         ctaLabel={dict.cta.strategyCall}
-        ctaHref={getStrategyCallHref(locale)}
+        locale={locale}
+        location="final_cta"
         variant="navy"
       />
     </>

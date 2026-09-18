@@ -1,11 +1,21 @@
 import { Compass, Target, MousePointerClick, LineChart } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { BookingButton } from "@/components/shared/BookingButton";
 import type { Dictionary } from "@/lib/dictionaries/types";
+import type { Locale } from "@/lib/i18n/locales";
 
 const icons = [Compass, Target, MousePointerClick, LineChart];
 
-export function HowItWorks({ dict }: { dict: Dictionary["home"]["howItWorks"] }) {
+export function HowItWorks({
+  locale,
+  dict,
+  ctaLabel,
+}: {
+  locale: Locale;
+  dict: Dictionary["home"]["howItWorks"];
+  ctaLabel: string;
+}) {
   return (
     <section id="how-it-works" className="scroll-mt-20 bg-white py-20 sm:py-24">
       <Container>
@@ -27,6 +37,12 @@ export function HowItWorks({ dict }: { dict: Dictionary["home"]["howItWorks"] })
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-14 flex justify-center">
+          <BookingButton locale={locale} location="how_it_works" size="lg" icon>
+            {ctaLabel}
+          </BookingButton>
         </div>
       </Container>
     </section>

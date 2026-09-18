@@ -9,7 +9,6 @@ import { LandingPageVisual } from "@/components/services/LandingPageVisual";
 import { TrackingVisual } from "@/components/services/TrackingVisual";
 import { getDictionary } from "@/lib/dictionaries";
 import { buildMetadata } from "@/lib/seo";
-import { getStrategyCallHref } from "@/lib/booking";
 
 const locale = "en" as const;
 const dict = getDictionary(locale);
@@ -75,7 +74,8 @@ export default function ServicesPageEn() {
         title={services.bottomCta.title}
         description={services.bottomCta.description}
         ctaLabel={dict.cta.strategyCall}
-        ctaHref={getStrategyCallHref(locale)}
+        locale={locale}
+        location="final_cta"
         variant="navy"
       />
     </>

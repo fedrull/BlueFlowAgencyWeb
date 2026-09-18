@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { EmailPopup } from "@/components/lead-magnet/EmailPopup";
 import { siteConfig } from "@/lib/site-config";
 import { getDictionary } from "@/lib/dictionaries";
 import { isLocale, defaultLocale } from "@/lib/i18n/locales";
@@ -69,6 +70,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer locale={locale} dict={dict} />
+        <EmailPopup locale={locale} dict={dict.home.leadMagnet} />
       </body>
     </html>
   );

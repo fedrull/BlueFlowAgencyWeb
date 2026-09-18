@@ -6,11 +6,12 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { ServicesPreview } from "@/components/home/ServicesPreview";
 import { WhyBlueFlow } from "@/components/home/WhyBlueFlow";
 import { Funnel } from "@/components/home/Funnel";
+import { InlineLeadMagnet } from "@/components/home/InlineLeadMagnet";
 import { FAQ } from "@/components/home/FAQ";
 import { CTASection } from "@/components/shared/CTASection";
+import { PageViewTracker } from "@/components/shared/PageViewTracker";
 import { getDictionary } from "@/lib/dictionaries";
 import { buildMetadata } from "@/lib/seo";
-import { getStrategyCallHref } from "@/lib/booking";
 
 const locale = "sv" as const;
 const dict = getDictionary(locale);
@@ -26,19 +27,23 @@ export const metadata: Metadata = buildMetadata({
 export default function HomePage() {
   return (
     <>
+      <PageViewTracker event="homepage_view" properties={{ locale }} />
       <Hero locale={locale} dict={dict} />
       <TrustBar items={dict.home.trustBar.items} />
       <ProblemSection dict={dict.home.problem} />
-      <ServicesPreview locale={locale} dict={dict.home.servicesPreview} />
-      <HowItWorks dict={dict.home.howItWorks} />
+      <ServicesPreview locale={locale} dict={dict.home.servicesPreview} ctaLabel={dict.cta.strategyCall} />
+      <HowItWorks locale={locale} dict={dict.home.howItWorks} ctaLabel={dict.cta.strategyCall} />
       <Funnel dict={dict.home.funnel} />
       <WhyBlueFlow dict={dict.home.whyBlueFlow} />
+      <InlineLeadMagnet locale={locale} dict={dict.home.leadMagnet} />
       <FAQ dict={dict.home.faq} />
       <CTASection
         title={dict.home.finalCta.title}
         description={dict.home.finalCta.description}
         ctaLabel={dict.cta.strategyCall}
-        ctaHref={getStrategyCallHref(locale)}
+        locale={locale}
+        location="final_cta"
+        riskReducers={dict.home.riskReducers}
         variant="navy"
       />
     </>

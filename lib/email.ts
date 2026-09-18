@@ -1,7 +1,11 @@
 import { Resend } from "resend";
+import { siteConfig } from "@/lib/site-config";
 
-// This module is only ever imported from app/api/contact/route.ts (a
-// server-only Route Handler), so it never reaches the client bundle.
+// This module is only ever imported from server-only Route Handlers
+// (app/api/contact, app/api/lead-magnet), so it never reaches the client bundle.
+
+const GUIDE_PDF_PATH = "/guide-5-misstag-hantverkare.pdf";
+const GUIDE_TITLE = "5 misstag lokala hantverkare gör i sin marknadsföring online";
 
 export type ContactSubmission = {
   name: string;
@@ -100,5 +104,69 @@ export async function sendContactNotification(data: ContactSubmission): Promise<
 
   if (result.error) {
     throw new Error(`Resend rejected the email: ${result.error.message}`);
+  }
+}
+
+/**
+ * Sends the lead-magnet guide to a new subscriber and notifies the agency
+ * inbox. Throws if Resend isn't configured or either send fails — callers
+ * are expected to catch this and return a safe, generic error to the client.
+ */
+export async function sendLeadMagnetEmails(email: string): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY;
+  const fromEmail = process.env.CONTACT_FROM_EMAIL;
+  const notifyEmail = process.env.CONTACT_TO_EMAIL;
+
+  if (!apiKey || !fromEmail || !notifyEmail) {
+    throw new Error("Email delivery is not configured (missing RESEND_API_KEY, CONTACT_FROM_EMAIL or CONTACT_TO_EMAIL).");
+  }
+
+  const resend = new Resend(apiKey);
+  const guideUrl = `${siteConfig.siteUrl}${GUIDE_PDF_PATH}`;
+
+  const guideHtml = `
+    <div style="font-family:-apple-system,'Segoe UI',sans-serif;max-width:560px;margin:0 auto;">
+      <h2 style="color:#0a0f1e;font-size:18px;margin-bottom:8px;">Här är din guide</h2>
+      <p style="color:#566072;font-size:14px;line-height:1.6;">${escapeHtml(GUIDE_TITLE)}</p>
+      <p style="margin:24px 0;">
+        <a href="${guideUrl}" style="display:inline-block;background:#2456e6;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;padding:12px 24px;border-radius:8px;">
+          Ladda ner guiden (PDF)
+        </a>
+      </p>
+      <p style="color:#566072;font-size:13px;">Fungerar inte knappen? Kopiera länken: ${escapeHtml(guideUrl)}</p>
+    </div>
+  `;
+
+  const guideText = [`Här är din guide: ${GUIDE_TITLE}`, "", `Ladda ner: ${guideUrl}`].join("\n");
+
+  const notificationHtml = `
+    <div style="font-family:-apple-system,'Segoe UI',sans-serif;max-width:560px;margin:0 auto;">
+      <h2 style="color:#0a0f1e;font-size:18px;margin-bottom:4px;">Ny lead via guide-popup</h2>
+      <p style="color:#0a0f1e;font-size:14px;">${escapeHtml(email)}</p>
+    </div>
+  `;
+
+  const [guideResult, notificationResult] = await Promise.all([
+    resend.emails.send({
+      from: fromEmail,
+      to: email,
+      subject: `Din guide: ${GUIDE_TITLE}`,
+      html: guideHtml,
+      text: guideText,
+    }),
+    resend.emails.send({
+      from: fromEmail,
+      to: notifyEmail,
+      subject: `Ny lead (guide-popup): ${email}`,
+      html: notificationHtml,
+      text: `Ny lead via guide-popup: ${email}`,
+    }),
+  ]);
+
+  if (guideResult.error) {
+    throw new Error(`Resend rejected the guide email: ${guideResult.error.message}`);
+  }
+  if (notificationResult.error) {
+    throw new Error(`Resend rejected the notification email: ${notificationResult.error.message}`);
   }
 }

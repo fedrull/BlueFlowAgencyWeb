@@ -25,7 +25,7 @@ export default function ContactPageEn() {
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <ContactForm dict={dict.contact.form} locale={locale} />
+              <ContactForm dict={dict.contact.form} locale={locale} riskReducers={dict.home.riskReducers} />
             </div>
             <div className="lg:col-span-5">
               <ContactInfoPanel dict={dict.contact.info} />

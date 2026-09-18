@@ -1,5 +1,8 @@
+import { Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
+import { BookingButton } from "@/components/shared/BookingButton";
+import type { CtaLocation } from "@/lib/analytics";
+import type { Locale } from "@/lib/i18n/locales";
 import { cn } from "@/lib/utils";
 
 type Variant = "navy" | "primary";
@@ -9,16 +12,20 @@ export function CTASection({
   title,
   description,
   ctaLabel,
-  ctaHref,
+  locale,
+  location,
   note,
+  riskReducers,
   variant = "navy",
 }: {
   eyebrow?: string;
   title: string;
   description: string;
   ctaLabel: string;
-  ctaHref: string;
+  locale: Locale;
+  location: CtaLocation;
   note?: string;
+  riskReducers?: string[];
   variant?: Variant;
 }) {
   return (
@@ -43,17 +50,26 @@ export function CTASection({
             {description}
           </p>
           <div className="mt-9 flex justify-center">
-            <Button
-              href={ctaHref}
+            <BookingButton
+              locale={locale}
+              location={location}
               size="lg"
               icon
               variant={variant === "navy" ? "primary" : "secondary"}
-              target={ctaHref.startsWith("http") ? "_blank" : undefined}
-              rel={ctaHref.startsWith("http") ? "noopener noreferrer" : undefined}
             >
               {ctaLabel}
-            </Button>
+            </BookingButton>
           </div>
+          {riskReducers && riskReducers.length > 0 && (
+            <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-white/50">
+              {riskReducers.map((item) => (
+                <li key={item} className="flex items-center gap-1.5">
+                  <Check className="size-3.5 text-primary-light" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
           {note && (
             <p
               className={cn(
