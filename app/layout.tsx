@@ -70,7 +70,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer locale={locale} dict={dict} />
-        <EmailPopup />
+        <EmailPopup locale={locale} dict={dict.home.leadMagnet} />
       </body>
     </html>
   );

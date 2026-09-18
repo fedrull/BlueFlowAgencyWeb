@@ -1,15 +1,13 @@
+import { Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { BookingButton } from "@/components/shared/BookingButton";
 import { DashboardVisual } from "./DashboardVisual";
 import type { Dictionary } from "@/lib/dictionaries/types";
 import type { Locale } from "@/lib/i18n/locales";
-import { getStrategyCallHref, isExternalBookingUrl } from "@/lib/booking";
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const { hero, dashboard } = dict.home;
-  const ctaHref = getStrategyCallHref(locale);
-  const ctaTarget = isExternalBookingUrl() ? "_blank" : undefined;
-  const ctaRel = isExternalBookingUrl() ? "noopener noreferrer" : undefined;
 
   return (
     <section className="relative overflow-hidden bg-white pt-14 pb-16 sm:pt-16 sm:pb-20 lg:pt-20">
@@ -28,13 +26,22 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{hero.description}</p>
 
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Button href={ctaHref} size="lg" icon target={ctaTarget} rel={ctaRel}>
+              <BookingButton locale={locale} location="hero" size="lg" icon>
                 {dict.cta.strategyCall}
-              </Button>
+              </BookingButton>
               <Button href="#how-it-works" variant="secondary" size="lg">
                 {hero.ctaSecondary}
               </Button>
             </div>
+
+            <ul className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-muted">
+              {dict.home.riskReducers.map((item) => (
+                <li key={item} className="flex items-center gap-1.5">
+                  <Check className="size-3.5 text-primary" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
 
           <DashboardVisual dict={dashboard} />

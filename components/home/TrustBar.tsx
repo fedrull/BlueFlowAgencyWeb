@@ -1,8 +1,8 @@
-import { Target, Eye, RefreshCw } from "lucide-react";
+import { ShieldCheck, PhoneCall, Eye } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import type { Dictionary } from "@/lib/dictionaries/types";
 
-const icons = [Target, Eye, RefreshCw];
+const icons = [ShieldCheck, PhoneCall, Eye];
 
 export function TrustBar({ items }: { items: Dictionary["home"]["trustBar"]["items"] }) {
   return (

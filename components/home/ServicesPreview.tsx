@@ -2,14 +2,22 @@ import Link from "next/link";
 import { Search, Users, LayoutTemplate, BarChart3, Check, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
+import { BookingButton } from "@/components/shared/BookingButton";
 import { pathFor } from "@/lib/i18n/routes";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dictionary } from "@/lib/dictionaries/types";
 
 const icons = { "google-ads": Search, "meta-ads": Users, "landing-pages": LayoutTemplate, tracking: BarChart3 };
 
-export function ServicesPreview({ locale, dict }: { locale: Locale; dict: Dictionary["home"]["servicesPreview"] }) {
+export function ServicesPreview({
+  locale,
+  dict,
+  ctaLabel,
+}: {
+  locale: Locale;
+  dict: Dictionary["home"]["servicesPreview"];
+  ctaLabel: string;
+}) {
   const servicesHref = pathFor("services", locale);
 
   return (
@@ -61,10 +69,18 @@ export function ServicesPreview({ locale, dict }: { locale: Locale; dict: Dictio
           })}
         </div>
 
-        <div className="mt-12 flex justify-center">
-          <Button href={servicesHref} size="lg" icon>
+        <div className="mt-14 flex flex-col items-center gap-4 text-center">
+          <p className="text-base font-medium text-navy">{dict.conversionPrompt}</p>
+          <BookingButton locale={locale} location="services" size="lg" icon>
+            {ctaLabel}
+          </BookingButton>
+          <Link
+            href={servicesHref}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-primary"
+          >
             {dict.exploreCta}
-          </Button>
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
       </Container>
     </section>

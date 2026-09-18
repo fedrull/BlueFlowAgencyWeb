@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
+import { BookingButton } from "@/components/shared/BookingButton";
 import { Logo } from "./Logo";
 import { pathFor } from "@/lib/i18n/routes";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dictionary } from "@/lib/dictionaries/types";
 import { siteConfig } from "@/lib/site-config";
-import { getStrategyCallHref, isExternalBookingUrl } from "@/lib/booking";
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const year = new Date().getFullYear();
@@ -28,10 +27,6 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     { label: dict.footer.privacy, href: pathFor("privacy", locale) },
     { label: dict.footer.cookies, href: pathFor("cookies", locale) },
   ];
-
-  const ctaHref = getStrategyCallHref(locale);
-  const ctaTarget = isExternalBookingUrl() ? "_blank" : undefined;
-  const ctaRel = isExternalBookingUrl() ? "noopener noreferrer" : undefined;
 
   return (
     <footer className="bg-navy text-white/70">
@@ -99,16 +94,9 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               {dict.footer.growHeading}
             </h3>
             <p className="mt-4 text-sm text-white/50">{dict.footer.growText}</p>
-            <Button
-              href={ctaHref}
-              variant="outline"
-              size="md"
-              className="mt-5"
-              target={ctaTarget}
-              rel={ctaRel}
-            >
+            <BookingButton locale={locale} location="footer" variant="outline" size="md" className="mt-5">
               {dict.footer.growCta}
-            </Button>
+            </BookingButton>
           </div>
         </div>
 
