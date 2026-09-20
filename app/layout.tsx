@@ -25,6 +25,13 @@ export const metadata: Metadata = {
   title: "BlueFlow Agency | Lead Generation for Local Businesses",
   description:
     "BlueFlow Agency helps local service businesses generate consistent, qualified leads through Google Ads, Meta Ads and high-converting landing pages.",
+  // A plain string here (rather than the app/icon.tsx file-convention route)
+  // renders a stable <link rel="icon" href="/favicon.ico"> with no
+  // build-hash query string, so the URL Google/crawlers discover never
+  // changes across deploys.
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
